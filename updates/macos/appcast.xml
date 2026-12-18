@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>OrgMates</title>
+    <item>
+      <title>OrgMates 0.3.0</title>
+      <pubDate>Fri, 18 Dec 2026 22:16:42 GMT</pubDate>
+      <sparkle:version>100</sparkle:version>
+      <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.0/OrgMates-0.3.0.zip" length="244816144" type="application/octet-stream" sparkle:edSignature="OachlSHlYclgseaeBQ6hsKfAi2uC6sJHOtT8tikU7fZ2ZJCHkPg+4Okq9I/lO3/VJb36HGgObbjary6VmzYYDQ==" />
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: FCC1ViSQEclwHNzVyhA6R4tOrVLmzx9h0SkFrToy1fm6irNcfceOvLaZeVEAqC8pdMEIU7HC3ckZQbPC0Cu2CQ==
+length: 768
+-->

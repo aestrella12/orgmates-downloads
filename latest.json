@@ -1,0 +1,11 @@
+{
+  "macos": {
+    "version": "0.3.0",
+    "build": 100,
+    "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.0/OrgMates-0.3.0.dmg",
+    "size": 391911565,
+    "sha256": "a60a35bdca7cb80e5e61e4f707798bd26f33d3d4c9132f646cc651eaf01637cc",
+    "published_at": "2026-12-18T22:19:01Z",
+    "requires": "macOS 13 ou mais novo, Apple Silicon (M1 ou mais novo)"
+  }
+}
