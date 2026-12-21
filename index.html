@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download OrgMates · Beta</title>
-<meta name="description" content="Download the OrgMates beta for Mac. Windows is coming soon.">
+<meta name="description" content="Download the OrgMates beta for Mac and Windows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Página de download do OrgMates (2026-11-28; em inglês desde 2026-12-18, pedido do André:
      "Sim, em inglês", porque o orgmates.com é em inglês). Lê latest.json ao lado: cada
      plataforma tem a sua entrada, escrita pelo publicador dela (scripts/orgmates_publicar.sh no
-     Mac; o publicador do Windows acrescenta "windows"). Os requisitos mostrados são os desta
+     Mac; scripts/orgmates_publicar_windows.py acrescenta "windows", com o ARM em
+     windows.arm64; desde 2026-12-21, pedido do André: "Sim, complete"). Os requisitos mostrados são os desta
      página, não o campo "requires" do latest.json (que o publicador escreve em português).
      Sem JavaScript, o link leva às releases. -->
 <style>
@@ -57,6 +58,8 @@
          padding: 13px 18px; border-radius: 10px; font-size: 16px; margin-top: 4px; }
   .btn:hover { background: var(--forest-hover); }
   .btn[aria-disabled="true"] { background: var(--rule); color: var(--muted); pointer-events: none; }
+  .alt { font-size: 14px; margin: 0; color: var(--muted); }
+  .alt a { color: var(--forest); font-weight: 600; }
   details { font-size: 13px; color: var(--muted); }
   details code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
                  word-break: break-all; display: block; margin-top: 6px; color: var(--ink); }
@@ -91,9 +94,10 @@
       <details id="mac-sum" hidden><summary>Verify the file (SHA-256)</summary><code id="mac-sha"></code></details>
     </article>
     <article class="card" id="windows">
-      <h2>Windows <span class="tag soon" id="win-tag">Coming soon</span></h2>
-      <p class="meta" id="win-meta">Windows 10 and 11, 64-bit.</p>
-      <a class="btn" id="win-btn" href="#" aria-disabled="true">Not available yet</a>
+      <h2>Windows <span class="tag" id="win-tag">Beta</span></h2>
+      <p class="meta" id="win-meta">Windows 10 (version 1809) or 11, 64-bit.</p>
+      <a class="btn" id="win-btn" href="https://github.com/aestrella12/orgmates-downloads/releases">Download for Windows</a>
+      <p class="alt" id="win-alt" hidden><span id="win-alt-text"></span> <a id="win-alt-btn" href="#"></a></p>
       <details id="win-sum" hidden><summary>Verify the file (SHA-256)</summary><code id="win-sha"></code></details>
     </article>
   </div>
@@ -104,6 +108,16 @@
       <li>Open the <b>OrgMates</b> file you downloaded (it ends in <code>.dmg</code>).</li>
       <li>Drag the OrgMates icon into the <b>Applications</b> folder.</li>
       <li>Open OrgMates from the Applications folder. The first time, your Mac asks you to confirm an app downloaded from the internet: click <b>Open</b>.</li>
+      <li>The setup assistant asks for a password for your office and introduces the IT BOT, which helps you connect your first AI.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>Installing on Windows</h3>
+    <ol class="steps">
+      <li>Open the file you downloaded: <code>OrgMates-win-x64-Setup.exe</code> on most PCs (Intel or AMD), or <code>OrgMates-win-arm64-Setup.exe</code> on a PC with an ARM processor, such as Snapdragon. To check yours, open <b>Settings → System → About</b> and look at <b>System type</b>.</li>
+      <li>If Windows shows <b>Windows protected your PC</b>, click <b>More info</b> and then <b>Run anyway</b>. The installer is signed by AI Brains Labs LLC; this warning can appear while the certificate is new.</li>
+      <li>OrgMates installs for your Windows user only, with no administrator password, and opens when it finishes. Shortcuts appear on the desktop and in the Start menu.</li>
       <li>The setup assistant asks for a password for your office and introduces the IT BOT, which helps you connect your first AI.</li>
     </ol>
   </section>
@@ -147,9 +161,39 @@
       document.getElementById(p + "-sum").hidden = false;
     }
   }
+  // Windows: the main button is the Intel/AMD installer; on a PC that says it is ARM
+  // (Chromium browsers tell), the two swap. The other one stays as a link below.
+  function windows(d, arm) {
+    if (!d || !d.url) return;
+    var x64 = { url: d.url, size: d.size, sha256: d.sha256, name: "Intel or AMD" };
+    var a64 = d.arm64 && d.arm64.url
+      ? { url: d.arm64.url, size: d.arm64.size, sha256: d.arm64.sha256, name: "ARM" } : null;
+    var main = arm && a64 ? a64 : x64, other = main === x64 ? a64 : x64;
+    fill("win", { url: main.url, size: main.size, sha256: main.sha256,
+                  version: d.version, published_at: d.published_at });
+    if (main === a64) document.getElementById("win-btn").textContent += " (ARM)";
+    if (other) {
+      document.getElementById("win-alt-text").textContent =
+        other === a64 ? "PC with an ARM processor?" : "PC with an Intel or AMD processor?";
+      var link = document.getElementById("win-alt-btn");
+      link.href = other.url;
+      link.textContent = "Download for " + other.name + " · " + size(other.size);
+      document.getElementById("win-alt").hidden = false;
+    }
+  }
+  function isArm() {
+    var u = navigator.userAgentData;
+    // a Mac with Apple Silicon is "arm" too: only a Windows PC counts
+    if (!u || !u.getHighEntropyValues || u.platform !== "Windows") return Promise.resolve(false);
+    return u.getHighEntropyValues(["architecture"])
+      .then(function (v) { return v.architecture === "arm"; }, function () { return false; });
+  }
   fetch("latest.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : {}; })
-    .then(function (j) { fill("mac", j.macos); fill("win", j.windows); })
+    .then(function (j) {
+      fill("mac", j.macos);
+      return isArm().then(function (arm) { windows(j.windows, arm); });
+    })
     .catch(function () {});
 })();
 </script>
