@@ -7,5 +7,18 @@
     "sha256": "a60a35bdca7cb80e5e61e4f707798bd26f33d3d4c9132f646cc651eaf01637cc",
     "published_at": "2026-12-18T22:19:01Z",
     "requires": "macOS 13 ou mais novo, Apple Silicon (M1 ou mais novo)"
+  },
+  "windows": {
+    "version": "0.3.0",
+    "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.0/OrgMates-win-x64-Setup.exe",
+    "size": 333312848,
+    "sha256": "45d1d90f53472b767e3e2c89aff4d9a9e882931c3fabdd355930825ba57e731d",
+    "published_at": "2026-12-21T17:35:27Z",
+    "requires": "Windows 10 (1809) ou 11, 64 bits (Intel/AMD ou ARM)",
+    "arm64": {
+      "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.0/OrgMates-win-arm64-Setup.exe",
+      "size": 329304904,
+      "sha256": "9104c88d57e33f13252858036104fb182462a2ff3b656f14b76e97d31357cf50"
+    }
   }
 }
