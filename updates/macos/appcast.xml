@@ -3,6 +3,17 @@
   <channel>
     <title>OrgMates</title>
     <item>
+      <title>OrgMates 0.3.1</title>
+      <pubDate>Tue, 22 Dec 2026 16:13:17 GMT</pubDate>
+      <sparkle:version>101</sparkle:version>
+      <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.1/OrgMates-0.3.1.zip" length="246813115" type="application/octet-stream" sparkle:edSignature="wTXppLrXHKV4JBqWylnb6Afih46rIOhwGqpWcYM+JZ9E4ztGoMhxWUHkzhIELjyyBnzGl886ZtEDCWkXeZzJBA==" />
+      <sparkle:deltas>
+        <enclosure url="https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.1/OrgMates-101-from-100.delta" sparkle:deltaFrom="100" length="2543114" type="application/octet-stream" sparkle:edSignature="H1Y0Ant7bGS2o9twwp1b6JUqi62kOvXsk9ROSOMObxhFlVNXWSxs9b7IZQaRUwTpDUwFWeEnKmuR0G4XdmP2AA==" />
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>OrgMates 0.3.0</title>
       <pubDate>Fri, 18 Dec 2026 22:16:42 GMT</pubDate>
       <sparkle:version>100</sparkle:version>
@@ -12,6 +23,6 @@
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: FCC1ViSQEclwHNzVyhA6R4tOrVLmzx9h0SkFrToy1fm6irNcfceOvLaZeVEAqC8pdMEIU7HC3ckZQbPC0Cu2CQ==
-length: 768
+edSignature: b2TgKrJjLlz+2QaFZiDlIkySimDRZU/80SySwnQjpIBeijz6jBpLat7+fOOlQpwWuxgtxF0i0SbUEf+LVI9yCQ==
+length: 1712
 -->
