@@ -9,16 +9,16 @@
     "requires": "macOS 13 ou mais novo, Apple Silicon (M1 ou mais novo)"
   },
   "windows": {
-    "version": "0.3.0",
-    "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.0/OrgMates-win-x64-Setup.exe",
-    "size": 333312848,
-    "sha256": "45d1d90f53472b767e3e2c89aff4d9a9e882931c3fabdd355930825ba57e731d",
-    "published_at": "2026-12-21T17:35:27Z",
+    "version": "0.3.1",
+    "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.1/OrgMates-win-x64-Setup.exe",
+    "size": 335239352,
+    "sha256": "3998048806a39203947fbd7db38c62a8568499bb494cf1ffa87658f6bb61dd83",
+    "published_at": "2026-12-22T16:54:12Z",
     "requires": "Windows 10 (1809) ou 11, 64 bits (Intel/AMD ou ARM)",
     "arm64": {
-      "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.0/OrgMates-win-arm64-Setup.exe",
-      "size": 329304904,
-      "sha256": "9104c88d57e33f13252858036104fb182462a2ff3b656f14b76e97d31357cf50"
+      "url": "https://github.com/aestrella12/orgmates-downloads/releases/download/v0.3.1/OrgMates-win-arm64-Setup.exe",
+      "size": 331231208,
+      "sha256": "ad87833421e94fee854990cc779a2b2a83ba336eaa4df9bc6bf4b73bed596e31"
     }
   }
 }
